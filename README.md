@@ -10,6 +10,12 @@ everything that was done, what was found, what is machine-checked, and what is n
 The paper itself is included as `李嘉旻_刘建亚.pdf`. It is the authors' preprint and remains their
 work; everything else in this repository is commentary on it and a formalization of parts of it.
 
+A second round of work on 29 November 2026 dealt with the statements this document lists as
+unproved. Its results are in **[HYPOTHESES.md](HYPOTHESES.md)**; the summary below includes them.
+A third round, the same day, tried to prove Goldbach for large even `N` directly. It did not
+succeed; every route tried, and the exact statement each one is missing, is in
+**[ATTEMPTS.md](ATTEMPTS.md)**.
+
 ---
 
 ## 1. Summary
@@ -24,15 +30,34 @@ work; everything else in this repository is commentary on it and a formalization
    equivalence is a Lean theorem (`hypothesisR_iff_norm_le`).
 3. **GRH does no arithmetic work in the paper.** It is needed only to define the operator. GRH
    alone gives `‖T_N‖ ≪ (log N)²` (the paper's Theorem 6.2), which is weaker than the trivial bound.
-4. **Hypothesis R, as literally stated, appears to fail numerically** at several powers of two
-   (section 4). Hypothesis S is consistent with the numerics.
+4. **Hypothesis R is false at individual `N`.** At eight moduli between 22028 and 524288 an
+   interval-arithmetic computation certifies `‖T_N‖ > δ_N` (assuming GRH(N), which the definition
+   of `T_N` needs). In a survey of 40 moduli the bound is exceeded for 13. The scale `δ_N` appears to
+   be the true order of `‖T_N‖`: a second-moment model, checked against prime data, puts the ratio
+   close to 1 (about 0.8–1.1 where it can be computed) with sizeable scatter. So the constant 1
+   does not hold uniformly; with a constant around 2 the hypothesis is plausible. R "for all sufficiently
+   large `N`" is not refuted, and cannot be settled by known methods. Hypothesis S is consistent
+   with all the numerics. (Section 4 and `HYPOTHESES.md` §4.)
 5. **A proved GRH does not make Goldbach reachable by this route.** Web sources report a
    Lean-verified proof of GRH for Dirichlet L-functions (Alpöge–Claude, 20 November 2026). Its
    method does not help with Hypothesis S (section 5).
-6. **Lean formalization:** 3,182 lines in 12 files, no `sorry`, standard axioms only. Everything in
-   §§3–7 of the paper that current Mathlib can support is proved. Two contour shifts, the
-   Hardy-space operator construction, and Hypothesis S itself remain assumptions (section 6).
-7. **Hypothesis S was not proved**, and no route to a proof was found (section 7).
+6. **Lean formalization:** 4,147 lines in 15 files, no `sorry`, standard axioms only. Everything in
+   §§3–7 of the paper that current Mathlib can support is proved.
+7. **GRH and the unformalized analysis are not needed for the implication.** The quadratic form of
+   `T_N` is an elementary expression in prime pairs. `PairForm.lean` proves, with no GRH and no
+   analytic hypothesis, that **one inequality per `N`** implies Goldbach for all large even `N`
+   (`goldbach_of_pairForm_le`). The two contour shifts and the Hardy-space facts are needed only to
+   identify that inequality with the paper's Hypothesis S (section 6.3).
+8. **Hypothesis S can be weakened but was not proved.** Only positive eigenvalues matter, a
+   constant suffices instead of `o(1)`, only test functions on `[N/3, 2N/3]` are needed, and in the
+   end only one test function. In that weakest form the hypothesis is equivalent to
+   `G(N) ≥ ε·𝔖(N)`, a lower bound for the Goldbach count itself. No route to a proof was found
+   (section 7).
+9. **Direct attempts at a proof failed.** Nine routes were tried under GRH (sieves with bilinear
+   forms, Kloosterman fractions, Möbius–prime correlations, zeros, dilation and entropy methods,
+   majorants, parity balance on rough numbers, transfer from function fields, and the paper's
+   operator). Each stops at an unaveraged correlation at `n` and `N − n` for a single `N`. The
+   sharpest sufficient statements found are in `ATTEMPTS.md` §2; none of them is proved.
 
 ---
 
@@ -137,7 +162,40 @@ grows with the range of scales included: 0.845 (to 64N), 1.028 (to 128N), 1.191 
 - The extremal test vectors couple small scales (`t` from 10 to `N/2`) to large scales
   (`64N–256N`). In arithmetic terms they measure discrepancies between residue classes `±n mod N`.
 
-### 4.4 Running the scripts
+### 4.4 Second round: certified counterexamples, a survey, and a model
+
+Details and derivations are in `HYPOTHESES.md` §4.
+
+**Certified.** `numerics/certify_R.py` fixes an explicit piecewise-linear test function and encloses
+its Rayleigh quotient with interval arithmetic (prime sums exactly, model integrals from closed-form
+antiderivatives, `C₂` with a tail bound).
+
+| N | scales | certified lower bound for ‖T_N‖ | ratio to δ_N |
+|---|---|---|---|
+| 22028 | up to 64N | 0.291357 | **1.1899** |
+| 23554 | up to 128N | 0.275404 | **1.1515** |
+| 32768 | up to 256N | 0.251324 | **1.1809** |
+| 40244 | up to 128N | 0.241863 | **1.2230** |
+| 52604 | up to 128N | 0.206393 | **1.1494** |
+| 65536 | up to 64N | 0.218801 | **1.3198** |
+| 89882 | up to 128N | 0.182166 | **1.1811** |
+| 524288 | up to 64N | 0.089138 | **1.1752** |
+
+22028 is the first even integer above the paper's threshold `e¹⁰`.
+
+**Survey.** Forty even `N` between 22028 and 300000 (`numerics/survey.py`): the floating-point lower
+bound exceeds `δ_N` for 13 of the 24 moduli not divisible by 3 and for none of the 16 divisible
+by 3; its mean is 1.02 and 0.79 in the two classes. These are lower bounds from one fixed trial
+space: with a larger one the bound for `N = 187740`, a multiple of 3, rises from 0.94 to 1.03.
+
+**Model.** The norm is carried by pairs (small prime `n`, prime `kN ± n`). A second-moment
+computation with Hardy–Littlewood densities gives the order `δ_N` exactly, and a limiting constant
+`‖T_N‖/δ_N → 0.935` for powers of two and `0.81` for `N` divisible by 3, approached very slowly and
+with fluctuations of relative size about `0.6/√(log N)`. Treating primes as independent gives
+1.096 and 0.949 instead; the difference is a singular-series correlation, checked directly on prime
+data (`numerics/signed_variance.py`).
+
+### 4.5 Running the scripts
 
 Python 3 with `numpy`, `scipy`, `mpmath`.
 
@@ -147,6 +205,7 @@ python3 numerics/ritz3.py 32768 65536 hi=256 r=0.1 M=501
 python3 numerics/ritz2.py 30030 hi=64 r=0.035
 python3 numerics/bruteforce.py numerics 32768 128
 python3 numerics/diag.py numerics 32768 256
+python3 numerics/certify_R.py 65536 hi=64        # writes witness_65536.json in the current directory
 ```
 
 - `ritz.py`: first version (scales `≥ N/16` only).
@@ -154,6 +213,17 @@ python3 numerics/diag.py numerics 32768 256
 - `ritz3.py`: memory-lean version used for the sweep.
 - `bruteforce.py`: independent recomputation of single matrix entries.
 - `diag.py`: shows where the extremal vectors are supported.
+- `certify_R.py`: the interval-arithmetic certificate; writes `witness_<N>.json`.
+- `survey.py`: the 40-modulus survey (`survey_results.txt`).
+- `model.py`, `model_asymptotic.py`: the second-moment model on the same cells, and for huge `N`.
+- `singular_deficit.py`, `signed_variance.py`, `pair_variance.py`: the correlation correction,
+  from the singular series and from prime data.
+- `mc_bias.py`: Monte Carlo of the independent model.
+- `check_beta_model.py`: the contour-integral form of the model term against its real-variable
+  form, for general test functions (agreement to `4·10⁻¹⁰`).
+- `goldbach_margin.py`: `c_φ`, `Q_φ` for the concrete weight of `StdWeight.lean`, and the observed
+  range of `G(N)/(c_φ𝔖(N))`.
+- `check_character_shift.py`: the contour shift for the character sums, checked at moduli 5 and 8.
 
 ---
 
@@ -225,14 +295,41 @@ All declarations are in `namespace GoldbachConditional`.
 | `BetaKernels.lean` | 24 | eq. (7.4) | Definitions of `cphi`, `C0`, `J0`, `H0`. |
 | `Section7Samples.lean` | 86 | eq. (7.11) | `H0(1) = −c_φ`, `H0(k) = 0` for `k ≥ 2`, and `Σ_{k≥1} 𝔖(kN) H0(k) = −c_φ 𝔖(N)`. |
 | `Section7Mass.lean` | 201 | eq. (7.10) | `∫ C0 = (∫φ)²/2`, `∫ J0 = (∫φ)²`, hence `∫ H0 = 0`. |
-| `Sections3to7.lean` | 210 | Prop 4.4, Prop 7.3 | Definitions `GRHmod`, `KNker`; the structure `RemainingAnalysis` (what is still assumed); the glue `residual_identity`; the top-level `goldbach_of_remaining_S/R`. |
+| `Sections3to7.lean` | 216 | Prop 4.4, Prop 7.3 | Definitions `GRHmod`, `KNker`; the structure `RemainingAnalysis` (what is still assumed); the glue `residual_identity`; the top-level `goldbach_of_remaining_S/R`. |
+| `PairForm.lean` | 660 | (2.34), (2.37), Thm 7.1 in real variables | The prime-pair form `pairForm` and the norm `hardyNormSq`; `pairForm_goldbachTest`: the form at the Goldbach test function is `c_φ𝔖(N) − G(N)`; `hardyNormSq_goldbachTest_le`; **`goldbach_of_pairForm_le`** and its variants (`…oneSidedBound`, `…windowBound`, `…twoSidedBound_delta`); `pairForm_le_iff_Gcorr_ge`. No GRH, no analytic hypothesis. |
+| `OneSided.lean` | 162 | Thm 6.1, one-sided | `re_inner_le_of_eigenvalues_le`: for a compact self-adjoint operator, eigenvalues `≤ M` give `Re⟨x,Tx⟩ ≤ M‖x‖²`; `goldbach_of_positiveSpectrumBound`. |
+| `StdWeight.lean` | 137 | the weight `φ` | A concrete weight `stdWeight` (Mathlib's smooth bump centred at `1/2`), its properties, `c_φ ≥ 1/6`, and `goldbach_of_pairForm_le_stdWeight`: the final statement with the inequality as its only hypothesis. |
 
 `Section4Gamma`, `SingularSeries`, `MellinDecay`, `DensitySeries` and `Section7Mass` were written
 by subagents from a precise brief; each was rebuilt and audited for `sorry` and axioms afterwards.
+For `PairForm`, `OneSided` and `StdWeight` I wrote the definitions and statements and subagents
+supplied the proofs; I checked that the statements were unchanged and rebuilt the files.
 
-### 6.3 The top-level theorem
+### 6.3 The top-level theorems
 
-`goldbach_of_remaining_S` (in `Sections3to7.lean`) concludes
+**The short one (second round).** `goldbach_of_pairForm_le` in `PairForm.lean`:
+
+```
+theorem goldbach_of_pairForm_le (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
+    (hsupp : ∀ u, φ u ≠ 0 → 1 / 3 ≤ u ∧ u ≤ 2 / 3) (hsym : ∀ u, φ (1 - u) = φ u)
+    (hφ0 : ∀ x, 0 ≤ φ x) (hφ1 : ∀ x, φ x ≤ 1) {κ : ℝ} (hκ0 : 0 ≤ κ)
+    (hκ : κ * Qphi φ < cphi φ)
+    (hyp : ∃ N₀, ∀ N, N₀ ≤ N → Even N →
+      pairForm N (goldbachTest φ N) ≤ κ * singularSeries N * hardyNormSq N (goldbachTest φ N)) :
+    ∃ N₂, ∀ N, N₂ ≤ N → Even N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N
+```
+
+Here `pairForm N ψ` is the explicit sum over prime pairs `n ≡ ±m (mod N)` minus the
+Hardy–Littlewood model, and `hardyNormSq N ψ` is an explicit weighted integral (both written out in
+`HYPOTHESES.md` §2). The hypothesis `hyp` is the only unproved input. There is no GRH, no
+operator and no contour integral in the statement or the proof. By `pairForm_le_iff_Gcorr_ge`,
+`hyp` is equivalent to `G(N) ≥ (c_φ − κ‖ψ_N‖²)𝔖(N)`, so this theorem makes precise that the
+construction reduces Goldbach to a lower bound for the weighted Goldbach count and to nothing
+weaker. `goldbach_of_pairForm_le_stdWeight` (in `StdWeight.lean`) is the same theorem for an explicit
+weight, so that nothing but the inequality is assumed; for that weight `c_φ ≈ 0.2343`,
+`Q_φ ≈ 12.49`, and any `0 ≤ κ < 0.0187` is admissible (numerical values, `numerics/goldbach_margin.py`).
+
+**The one that follows the paper.** `goldbach_of_remaining_S` (in `Sections3to7.lean`) concludes
 
 ```
 ∃ N₂, ∀ N, N₂ ≤ N → Even N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N
@@ -248,7 +345,13 @@ from the following hypotheses:
   eventually.
 - **`RemainingAnalysis`:** the unformalized analysis, listed next.
 
-### 6.4 What is still assumed (`RemainingAnalysis`)
+### 6.4 What is still assumed
+
+For `goldbach_of_pairForm_le`: only the inequality `hyp` above.
+
+For the paper-faithful `goldbach_of_remaining_S/R`: GRH, the spectral hypothesis, and the structure
+`RemainingAnalysis` below. These analytic statements are standard and I believe them true; they
+are needed only to identify `pairForm` with the quadratic form of the paper's `T_N`.
 
 | Field | Paper | What it says | What a proof needs |
 |---|---|---|---|
@@ -270,7 +373,8 @@ None of the required theory is in Mathlib `v4.30.0`.
   their statement implies `GRHmod`.
 - **Only "sufficiently large".** The conclusion has an unspecified threshold `N₂`. The full
   conjecture needs explicit constants and a finite check below the threshold.
-- **No concrete weight.** A specific `φ` with the required properties is not constructed.
+- **Concrete weight.** `StdWeight.lean` constructs one admissible `φ`. The paper-faithful theorems
+  of `Sections3to7.lean` are still stated for an arbitrary admissible `φ`.
 - **`X_N` is not formalized as a product.** Hypothesis R and the zero-free condition are stated
   factor by factor over the nonzero real eigenvalues, on the complex slice only. This assumes
   less than the paper's quaternionic statement, so the Lean theorems are at least as strong.
@@ -278,6 +382,10 @@ None of the required theory is in Mathlib `v4.30.0`.
 ---
 
 ## 7. Hypothesis S
+
+(See `HYPOTHESES.md` §5 for the second round: the four weakenings, the equivalence of the weakest
+form with a lower bound for `G(N)`, and where each attempt at a proof stopped. See `ATTEMPTS.md`
+for the third round: direct attempts at Goldbach that do not go through Hypothesis S.)
 
 No proof was found, and none is expected with current methods. In arithmetic terms S says: for
 all weight functions at all scales, the weighted count of prime pairs `(n, m)` with
@@ -302,20 +410,30 @@ What is provable: the quadratic form of `T_N` vanishes identically on weights su
 
 ---
 
-## 8. Suggested next steps
+## 8. What is still needed
 
-In rough order of tractability:
+The mathematical obstacle is the inequality `hyp` of section 6.3, which is a lower bound for the
+Goldbach count. `ATTEMPTS.md` §2 lists, for each route tried, the first statement that would have
+to be proved; under GRH the cleanest are
 
-1. Link `GRHmod` to the published Lean statement of GRH.
-2. Construct a concrete weight `φ` in Lean.
-3. The Beta–Mellin relation (7.8), which is the unconditional half of `beta_contour_shift`.
-4. Growth bounds for `ζ` in the strip, then the rest of `beta_contour_shift`.
-5. The Hadamard product and `L′/L` bounds under GRH, then `contour_shift`.
-6. The Hardy space of a strip and the operator `T_N` (Props 5.3, 5.4, 7.4, Thm 7.1).
-7. Extend the numerical experiment: larger `N`, larger scale ranges, and `N` with many small prime
-   factors, to see how `‖T_N‖ / δ_N` behaves.
+- a level of distribution just beyond `√N` for `Λ(n)μ(N−n)` in the residue class `N`
+  (`ATTEMPTS.md` §1.6), or
+- Type II estimates for the sequence `N − mn` with `N^{2/5} ≤ m ≤ N^{1/2}` (§2, route C), or
+- a bounded parity imbalance among the values `N − p` with no prime factor below `N^{0.18}` (§1.8).
 
-Hypothesis S is not on this list because it is the open problem itself.
+All three are open, and none is known for a single `N` in any range.
+
+Formalization that remains (it does not remove the obstacle), in rough order of tractability:
+
+1. Bound `c_φ` and `Q_φ` for the concrete weight of `StdWeight.lean` rigorously in Lean (only
+   `c_φ ≥ 1/6` is proved), so that the admissible `κ` is an explicit number.
+2. Formalize Proposition A of `HYPOTHESES.md` (the paper's `T_N` has quadratic form `pairForm`).
+   This needs the Beta–Mellin relation (7.8), growth bounds for `ζ` and `L′/L`, and the Hardy space
+   of a strip; it would connect the paper's Hypothesis S to `OneSidedBound`.
+3. Link `GRHmod` to the published Lean statement of GRH (needed only for item 2).
+
+No further numerical work is proposed: numerical evidence about Hypothesis R at individual `N`
+does not bear on a proof.
 
 ---
 
@@ -323,6 +441,8 @@ Hypothesis S is not on this list because it is the open problem itself.
 
 ```
 README.md                  this document
+HYPOTHESES.md              second round: status of every remaining statement
+ATTEMPTS.md                third round: direct attempts at a proof, and what each is missing
 lakefile.toml              Lake project (one library per file)
 lean-toolchain             leanprover/lean4:v4.30.0
 lake-manifest.json         pinned dependency revisions (Mathlib v4.30.0)

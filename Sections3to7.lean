@@ -29,6 +29,12 @@
                         (needs Paley–Wiener on a strip and Hilbert–Schmidt operators — not in Mathlib)
   Because these are only *stated*, nothing checks that the statements are the right ones beyond
   their being transcribed from the paper.
+
+  NOTE.  None of the unproved items is needed for the implication to Goldbach: `PairForm.lean`
+  states the quadratic form of `T_N` directly in terms of prime pairs and proves, with no GRH and
+  no analytic hypothesis, that one elementary inequality per `N` implies Goldbach for all large
+  even `N` (`goldbach_of_pairForm_le`).  The items above are needed only to identify that
+  elementary form with the paper's operator `T_N`.
 -/
 import GoldbachConditional
 import Section3

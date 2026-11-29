@@ -1,5 +1,5 @@
 name = "goldbach"
-defaultTargets = ["GoldbachConditional", "Section3", "Section4Gamma", "SingularSeries", "Section7Diagonal", "Section7Character", "MellinDecay", "DensitySeries", "BetaKernels", "Section7Samples", "Section7Mass", "Sections3to7"]
+defaultTargets = ["GoldbachConditional", "Section3", "Section4Gamma", "SingularSeries", "Section7Diagonal", "Section7Character", "MellinDecay", "DensitySeries", "BetaKernels", "Section7Samples", "Section7Mass", "Sections3to7", "PairForm", "OneSided", "StdWeight"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -46,3 +46,12 @@ name = "Section7Mass"
 
 [[lean_lib]]
 name = "Sections3to7"
+
+[[lean_lib]]
+name = "PairForm"
+
+[[lean_lib]]
+name = "OneSided"
+
+[[lean_lib]]
+name = "StdWeight"
