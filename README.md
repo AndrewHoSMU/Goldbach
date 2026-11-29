@@ -64,6 +64,12 @@ succeed; every route tried, and the exact statement each one is missing, is in
     L-functions from a 2026 preprint). Two give hypotheses that imply Goldbach under GRH; neither
     hypothesis could be proved, and in both the unproved part is a Möbius correlation at the
     single `N`. Two independent checks corrected several of my statements (`ATTEMPTS.md` §4).
+11. **The most promising route was tested and has a ceiling.** The 2026 results on Möbius
+    correlations (Lü–Wang–Wu and the OpenAI manuscripts they build on, all unrefereed) are proved
+    for a fixed shift; the Goldbach configuration, where the shift is as large as the range, is
+    only asserted there in a remark, and two components of the proof do not carry over as
+    written. Independently of that, the method works through small prime factors of `N − p` and
+    cannot see the values with none, which are the ones Goldbach is about (`ATTEMPTS.md` §5).
 
 ---
 

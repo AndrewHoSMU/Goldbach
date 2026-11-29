@@ -15,7 +15,9 @@ to tell the primes apart from the "parity twin" of section 3.
 - Section 3: two tests that any proposed proof has to pass.
 - Section 4: a further attempt, replacing the paper's operator by objects with their own structure
   (Hecke operators, a Dirichlet series, integer points on varieties). No proof either.
-- Section 5: sources.
+- Section 5: the first step on the route I had ranked most promising, reading the 2026 papers on
+  Möbius correlations. It does not reach the Goldbach configuration, and the method has a ceiling.
+- Section 6: sources.
 
 How the work was done. Reductions 1.1–1.3 and 1.6–1.8 are mine. Four attempts (bilinear forms and
 sieves; zeros; transfer from function fields; multiplicative functions) were delegated to
@@ -609,7 +611,114 @@ operator and was not examined further.
 
 ---
 
-## 5. Sources
+## 5. First step on the Möbius–prime route: what the 2026 sources give
+
+Attempt of 29 November 2026. I had ranked the Möbius–prime route (§1.6, route E) as the most
+promising, because the only recent progress on parity-sensitive correlations at a single scale is
+there. The first step was to test whether the argument of Lü, Wang and Wu (arXiv:2610.20242v2)
+reaches the Goldbach configuration `M(N) = Σ_{n<N} Λ(n)μ(N−n)` under GRH, as their Remark 3
+suggests.
+
+**Outcome: it does not as written, and the method has a ceiling that keeps it away from Goldbach
+even if it did.**
+
+How this was done: I read the paper's statements, its Type I section, the set-up and reductions of
+its Type II section (their §4.1–4.4) and its major-arc section (their §5). I did not check the
+operator estimates (their §4.5–4.8, most of the paper). I also read the introduction of the OpenAI
+manuscript the paper builds on. Both are unrefereed. Nobody else has checked this section.
+
+### 5.1 What is proved there
+
+- Their Theorem 1: `Σ_{p≤x} μ(p+2) = o(π(x))`, with no rate.
+- A weighted form with a strong saving. Let `L = log x` and let `𝒲(v)` be a bounded weight that
+  vanishes unless `v` has a prime factor in each of `K` fixed bands `exp(L^a) < q ≤ exp(2L^a)`,
+  `0.1 < a < 0.2`. Then `Σ_{x<p≤2x} (log p) μ(p+2) 𝒲(p+2) ≪ x L^{−A}` for every `A`.
+- The weight is removed at the end by averaging `b` weights built on disjoint bands. The loss in
+  that step is `√(C/b) + o(1)`, which is why the theorem has no rate.
+
+The structure of the proof:
+
+1. Vaughan's identity for `Λ(n)`, restricted to `n` free of primes below `exp(L^{0.24})`.
+2. Type I sums: the Bombieri–Vinogradov theorem for `μ`.
+3. Type II sums `Σ α_m β_n μ(mn+2) 𝒲(mn+2)`: write `mn + 2 = a·h` with `a` a product of one prime
+   from each band, so that `μ(mn+2) = ±μ(h)`, and apply Cauchy–Schwarz in `h`. This removes `μ`. What
+   is left is `Q = Σ_{a,b} Σ_h γ(ah−2) γ̄(bh−2)` with `γ = α*β`: a weighted count of solutions of
+   `b·mn − a·rs = 2(a − b)`, averaged over the pairs `(a, b)`.
+4. The key proposition holds for arbitrary bounded coefficients supported on integers free of
+   small primes: `Q` equals its major-arc approximation up to `XY·L^{−A}`. The proof is by high
+   moments of an operator on a space of primitive lattice vectors carrying lists of primes: the
+   method of Helfgott–Radziwiłł and Pilatte, in a form taken from an OpenAI manuscript of September
+   2026.
+5. The major-arc approximation is small because `α_m = μ(m)`, which comes from Vaughan's identity,
+   does not correlate with characters of small conductor twisted by `m^{it}`.
+
+So the cancellation does not come from `μ(p+2)` directly. It comes from an expansion property of
+"divide by `a`, multiply by `b`" on the integers, and it needs `p + 2` to have the prime factors
+`a`.
+
+### 5.2 Where the fixed shift is used
+
+For Goldbach the shift 2 becomes `−N`, as large as the range, and the equation in step 3 becomes
+`b·mn − a·rs = N(b − a)`, that is `b(N − mn) = a(N − rs)`.
+
+- **Type I sums carry over.** They need `μ` in the progression `N mod q` for `q ≤ x^{2/5}`, which
+  the Bombieri–Vinogradov theorem for `μ` gives. No hypothesis is needed.
+- **The normalisation of the shift does not carry over** (their §4.4). The equation is turned into
+  `det(P, Q) = D·(b − a)` for lattice vectors `P, Q` by a linear map of determinant `−1/2`, which
+  works because all the variables are odd. For a shift `N` the same device needs one map for each
+  class of vectors modulo `N`. There are about `N` classes, which are the left cosets of the
+  integer matrices of determinant `N` (the Hecke orbit of §4.1). Each class is a lattice of index
+  `N` that meets the relevant box in only `x^{o(1)}` points. The lattice-point estimates in the
+  proof are for one fixed region with a bounded shift. Whether the moment estimates survive in
+  this regime I could not decide.
+- **The major-arc evaluation does not carry over** (their §5.2). It separates variables with
+  Mellin transforms, using that `b·mn` and `a·rs` agree to within a relative error `1/x`. With
+  shift `N` the relation is affine and that separation fails. A replacement has to use characters
+  modulo divisors of `N`, because `χ(N − mn) = χ(−1)χ(m)χ(n)` for such `χ`: conductors far beyond
+  the Siegel–Walfisz range. This is presumably why the remark asks for a quasi-Riemann hypothesis.
+  Under GRH these terms are harmless.
+- **One small step uses that the shift is small** (primitivity of the vectors, their §4.3). With
+  shift `N` it fails only for primes dividing `N`, a negligible set.
+
+So `M(N) = o(N)` under GRH is not established. It rests on one sentence of the paper. Two
+components of the proof would have to be redone, and I found no reduction of the large shift to
+the theorem for the shift 2.
+
+### 5.3 The ceiling
+
+Suppose the extension were done. It would still not give what Goldbach needs.
+
+- The strong saving `L^{−A}` holds only with the weight `𝒲`. Without it the paper expects at most a
+  power of `log log x`. The reason is structural: integers with no prime factor in the bands are
+  invisible to the method, and for one band that is about half of all integers.
+- Taking every prime between `exp(L^{0.1})` and `exp(2L^{0.2})` as a possible mark still leaves a
+  proportion of about `L^{−0.1}` of the integers unmarked. Taking every prime up to `x^ε` would
+  leave about `1/(ε log x)`. The unmarked integers are those with no small prime factor.
+- Goldbach is about exactly those. If `N − p` is prime it has no small prime factor. In the
+  reduction of §1.6 the hypothesis `EH_μ` is needed with a saving `(log N)^{−2−ε}`, and it enters
+  through the weight `Σ_{k|v, k<v/α} μ(k) log(v/k)`, which is concentrated on integers `v` with no
+  small prime factor.
+- The inequality of §1.8 is no better placed. The integers there have at most five prime factors,
+  all above `N^{0.18}`. Using those as marks gives a divisibility graph of bounded degree, which
+  has no expansion to exploit.
+
+So this method yields statistics of typical values of `N − p` and cannot see its prime values.
+The OpenAI manuscript makes the same division explicit: it obtains the joint law of the large
+prime factors of `p − 1` for a typical prime `p`, including ranges beyond level of distribution
+`1/2`, by replacing primes with integers free of small primes in sums that carry marks. Its
+results say nothing about `p − 1` with no small prime factor.
+
+### 5.4 Effect on the ranking
+
+The reason I gave for ranking this route first was that progress is being made there. That
+progress works through small prime factors of the integers in question. Both statements I had
+ranked highest (§1.6 and §1.8) need information about integers with no small prime factors. I no
+longer consider this route more promising than the others, and I do not have a replacement
+candidate.
+
+---
+
+## 6. Sources
 
 Papers and preprints from before 2026 (as cited by the searches; not re-read here):
 
@@ -645,6 +754,9 @@ from their arXiv pages):
 
 Preprints and claims from 2026, unrefereed and not verified here:
 
+- OpenAI, "The Poisson–Dirichlet law for prime predecessors" (24 September 2026) and "Prime
+  predecessors with an even number of prime factors" (17 September 2026):
+  https://github.com/openai/math/tree/main/preprints (TeX sources under each `build/` folder)
 - Gou, Wang, Xu, "Landau's problems through ratios of L-functions":
   https://arxiv.org/abs/2611.18825
 - Zeng, "Conditional approaches to the binary Goldbach conjecture" (Zenodo):
