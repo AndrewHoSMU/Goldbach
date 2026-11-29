@@ -7,9 +7,8 @@ This repository records an attempt to verify, and partly formalize in Lean 4, th
 The work was done on 28–29 November 2026 in a single Claude Code session. This document describes
 everything that was done, what was found, what is machine-checked, and what is not.
 
-**The paper's PDF is not in this repository.** It is a third party's preprint and this repository
-is public, so it was left out of the upload (see `.gitignore`). Put your own copy next to this file
-if you want it alongside the code.
+The paper itself is included as `李嘉旻_刘建亚.pdf`. It is the authors' preprint and remains their
+work; everything else in this repository is commentary on it and a formalization of parts of it.
 
 ---
 
@@ -327,6 +326,7 @@ README.md                  this document
 lakefile.toml              Lake project (one library per file)
 lean-toolchain             leanprover/lean4:v4.30.0
 lake-manifest.json         pinned dependency revisions (Mathlib v4.30.0)
+李嘉旻_刘建亚.pdf           the Li–Liu preprint
 *.lean                     the formalization (section 6.2)
 numerics/                  Python scripts and results (section 4)
 ```

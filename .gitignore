@@ -7,6 +7,3 @@
 # Python
 __pycache__/
 *.pyc
-
-# The Li–Liu preprint is a third party's paper; it is deliberately not published here.
-*.pdf
