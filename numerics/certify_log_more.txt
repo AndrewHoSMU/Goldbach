@@ -1,0 +1,40 @@
+N=    23554 S=1.320 delta_N=0.23916 hi=128 cells=87+55 | AB 0.20304 BB [-0.1650,+0.0899] | eig [-0.27550,+0.22839] | ||T_N||/delta_N >= 1.152  (2s)
+N = 23554: floating-point Rayleigh quotient of the rounded witness ~ -0.275503
+  prime powers used: 218158;  model pieces: 54770
+  arithmetic part   in [-0.790985455877094, -0.790985455877094]
+  model part        in [-0.680077863369244, -0.680073757284303]
+  E_N(Phi)          in [-0.110911698592791, -0.11090759250785]   (width 4.11e-6)
+  ||Phi||_N^2       in [0.402431888877, 0.402708000011]
+  S(N) in [1.32043453015, 1.32043585058],  delta_N <= 0.239155138871
+  |E_N(Phi)| / ||Phi||_N^2 >= 0.2754044928  =  1.1515725 * delta_N
+  CERTIFIED: ||T_N|| > delta_N
+N=    40244 S=1.320 delta_N=0.19776 hi=128 cells=92+55 | AB 0.19535 BB [-0.1132,+0.1025] | eig [-0.24195,+0.22518] | ||T_N||/delta_N >= 1.223  (2s)
+N = 40244: floating-point Rayleigh quotient of the rounded witness ~ -0.241949
+  prime powers used: 358686;  model pieces: 56683
+  arithmetic part   in [-1.68959631045927, -1.68959631045927]
+  model part        in [-1.45110598417592, -1.45109400153122]
+  E_N(Phi)          in [-0.23850230892805, -0.238490326283347]   (width 1.2e-5)
+  ||Phi||_N^2       in [0.985402761501, 0.986052920027]
+  S(N) in [1.32045365867, 1.32045497913],  delta_N <= 0.197759308442
+  |E_N(Phi)| / ||Phi||_N^2 >= 0.2418636175  =  1.2230201 * delta_N
+  CERTIFIED: ||T_N|| > delta_N
+N=    52604 S=1.320 delta_N=0.17957 hi=128 cells=95+55 | AB 0.17122 BB [-0.0912,+0.0866] | eig [-0.20646,+0.16000] | ||T_N||/delta_N >= 1.150  (3s)
+N = 52604: floating-point Rayleigh quotient of the rounded witness ~ -0.206462
+  prime powers used: 460107;  model pieces: 57834
+  arithmetic part   in [-0.627191704790902, -0.627191704790902]
+  model part        in [-0.532638993060893, -0.532636974077254]
+  E_N(Phi)          in [-0.0945547307136482, -0.0945527117300087]   (width 2.02e-6)
+  ||Phi||_N^2       in [0.457820440566, 0.458118420926]
+  S(N) in [1.32042281324, 1.32042413366],  delta_N <= 0.17956614774
+  |E_N(Phi)| / ||Phi||_N^2 >= 0.2063936035  =  1.1494015 * delta_N
+  CERTIFIED: ||T_N|| > delta_N
+N=    89882 S=1.441 delta_N=0.15423 hi=128 cells=100+55 | AB 0.14815 BB [-0.0931,+0.0655] | eig [-0.18222,+0.14773] | ||T_N||/delta_N >= 1.181  (9s)
+N = 89882: floating-point Rayleigh quotient of the rounded witness ~ -0.182224
+  prime powers used: 758155;  model pieces: 59749
+  arithmetic part   in [-1.68314212087852, -1.68314212087852]
+  model part        in [-1.48313725679162, -1.48313203711189]
+  E_N(Phi)          in [-0.200010083766622, -0.2000048640869]   (width 5.22e-6)
+  ||Phi||_N^2       in [1.09723944013, 1.09792571251]
+  S(N) in [1.44076859909, 1.44077003986],  delta_N <= 0.154232347915
+  |E_N(Phi)| / ||Phi||_N^2 >= 0.1821661173  =  1.1811149 * delta_N
+  CERTIFIED: ||T_N|| > delta_N

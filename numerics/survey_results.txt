@@ -1,0 +1,43 @@
+N=  22028  S(N)=1.321  3|N:n  AB/delta=1.057  ||T_N||/delta >= 1.274   model AB/delta=1.014
+N=  23554  S(N)=1.320  3|N:n  AB/delta=0.849  ||T_N||/delta >= 1.152   model AB/delta=1.011
+N=  25184  S(N)=1.322  3|N:n  AB/delta=0.816  ||T_N||/delta >= 1.023   model AB/delta=1.008
+N=  26928  S(N)=3.130  3|N:y  AB/delta=0.597  ||T_N||/delta >= 0.666   model AB/delta=0.791
+N=  28794  S(N)=2.641  3|N:y  AB/delta=0.587  ||T_N||/delta >= 0.708   model AB/delta=0.841
+N=  30788  S(N)=1.360  3|N:n  AB/delta=0.774  ||T_N||/delta >= 0.903   model AB/delta=0.990
+N=  32920  S(N)=1.763  3|N:n  AB/delta=0.860  ||T_N||/delta >= 0.970   model AB/delta=0.933
+N=  35200  S(N)=1.956  3|N:n  AB/delta=0.692  ||T_N||/delta >= 0.727   model AB/delta=0.902
+N=  37638  S(N)=2.889  3|N:y  AB/delta=0.735  ||T_N||/delta >= 0.814   model AB/delta=0.807
+N=  40244  S(N)=1.320  3|N:n  AB/delta=0.988  ||T_N||/delta >= 1.223   model AB/delta=0.992
+N=  43032  S(N)=2.952  3|N:y  AB/delta=0.800  ||T_N||/delta >= 0.911   model AB/delta=0.801
+N=  46012  S(N)=1.320  3|N:n  AB/delta=0.907  ||T_N||/delta >= 0.959   model AB/delta=0.987
+N=  49198  S(N)=1.409  3|N:n  AB/delta=0.762  ||T_N||/delta >= 0.912   model AB/delta=0.967
+N=  52604  S(N)=1.320  3|N:n  AB/delta=0.954  ||T_N||/delta >= 1.150   model AB/delta=0.983
+N=  56248  S(N)=1.353  3|N:n  AB/delta=0.733  ||T_N||/delta >= 0.935   model AB/delta=0.971
+N=  60144  S(N)=3.187  3|N:y  AB/delta=0.660  ||T_N||/delta >= 0.740   model AB/delta=0.781
+N=  64308  S(N)=2.778  3|N:y  AB/delta=0.611  ||T_N||/delta >= 0.813   model AB/delta=0.809
+N=  68762  S(N)=1.320  3|N:n  AB/delta=0.929  ||T_N||/delta >= 1.084   model AB/delta=0.975
+N=  73524  S(N)=2.939  3|N:y  AB/delta=0.702  ||T_N||/delta >= 0.748   model AB/delta=0.794
+N=  78616  S(N)=1.370  3|N:n  AB/delta=1.032  ||T_N||/delta >= 1.066   model AB/delta=0.959
+N=  84060  S(N)=3.528  3|N:y  AB/delta=0.635  ||T_N||/delta >= 0.741   model AB/delta=0.756
+N=  89882  S(N)=1.441  3|N:n  AB/delta=0.961  ||T_N||/delta >= 1.181   model AB/delta=0.946
+N=  96106  S(N)=1.370  3|N:n  AB/delta=0.695  ||T_N||/delta >= 0.963   model AB/delta=0.954
+N= 102762  S(N)=2.951  3|N:y  AB/delta=0.596  ||T_N||/delta >= 0.749   model AB/delta=0.788
+N= 109878  S(N)=2.641  3|N:y  AB/delta=0.765  ||T_N||/delta >= 0.885   model AB/delta=0.814
+N= 117488  S(N)=1.586  3|N:n  AB/delta=1.042  ||T_N||/delta >= 1.121   model AB/delta=0.923
+N= 125624  S(N)=1.358  3|N:n  AB/delta=0.795  ||T_N||/delta >= 0.983   model AB/delta=0.949
+N= 134324  S(N)=1.320  3|N:n  AB/delta=0.937  ||T_N||/delta >= 1.036   model AB/delta=0.956
+N= 143626  S(N)=1.585  3|N:n  AB/delta=0.915  ||T_N||/delta >= 1.165   model AB/delta=0.919
+N= 153572  S(N)=1.320  3|N:n  AB/delta=0.969  ||T_N||/delta >= 1.057   model AB/delta=0.952
+N= 164208  S(N)=2.944  3|N:y  AB/delta=0.657  ||T_N||/delta >= 0.762   model AB/delta=0.782
+N= 175580  S(N)=1.761  3|N:n  AB/delta=0.787  ||T_N||/delta >= 0.843   model AB/delta=0.895
+N= 187740  S(N)=4.254  3|N:y  AB/delta=0.808  ||T_N||/delta >= 0.944   model AB/delta=0.704
+N= 200742  S(N)=2.641  3|N:y  AB/delta=0.751  ||T_N||/delta >= 0.838   model AB/delta=0.803
+N= 214644  S(N)=2.736  3|N:y  AB/delta=0.739  ||T_N||/delta >= 0.859   model AB/delta=0.793
+N= 229508  S(N)=1.332  3|N:n  AB/delta=0.898  ||T_N||/delta >= 1.052   model AB/delta=0.939
+N= 245402  S(N)=1.320  3|N:n  AB/delta=0.655  ||T_N||/delta >= 0.794   model AB/delta=0.941
+N= 262398  S(N)=2.674  3|N:y  AB/delta=0.687  ||T_N||/delta >= 0.754   model AB/delta=0.795
+N= 280570  S(N)=1.760  3|N:n  AB/delta=0.561  ||T_N||/delta >= 0.804   model AB/delta=0.886
+N= 300000  S(N)=3.521  3|N:y  AB/delta=0.544  ||T_N||/delta >= 0.670   model AB/delta=0.743
+
+40 moduli: lower bound exceeds delta_N for 13 of them; mean 0.924, min 0.666, max 1.274
+AB block: data mean 0.786 (sd 0.141);  model mean 0.889;  data/model mean 0.883 (sd 0.122)

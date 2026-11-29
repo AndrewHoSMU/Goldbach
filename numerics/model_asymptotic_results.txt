@@ -1,0 +1,26 @@
+--- powers of two ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N ():  model ||AB||/delta_N = 1.0086   limit C_* = 1.0963
+log N =     13.86 (N ~ 10^6.0)  odd primes of N ():  model ||AB||/delta_N = 0.9490   limit C_* = 1.0963
+log N =     20.79 (N ~ 10^9.0)  odd primes of N ():  model ||AB||/delta_N = 0.9126   limit C_* = 1.0963
+log N =     31.19 (N ~ 10^13.5)  odd primes of N ():  model ||AB||/delta_N = 0.9295   limit C_* = 1.0963
+log N =     41.59 (N ~ 10^18.1)  odd primes of N ():  model ||AB||/delta_N = 0.9509   limit C_* = 1.0963
+log N =     69.31 (N ~ 10^30.1)  odd primes of N ():  model ||AB||/delta_N = 0.9889   limit C_* = 1.0963
+log N =    138.63 (N ~ 10^60.2)  odd primes of N ():  model ||AB||/delta_N = 1.0292   limit C_* = 1.0963
+log N =    277.26 (N ~ 10^120.4)  odd primes of N ():  model ||AB||/delta_N = 1.0554   limit C_* = 1.0963
+log N =    693.15 (N ~ 10^301.0)  odd primes of N ():  model ||AB||/delta_N = 1.0752   limit C_* = 1.0963
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N ():  model ||AB||/delta_N = 1.0865   limit C_* = 1.0963
+--- N divisible by 3 only ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N (3,):  model ||AB||/delta_N = 0.8481   limit C_* = 0.9494
+log N =     20.79 (N ~ 10^9.0)  odd primes of N (3,):  model ||AB||/delta_N = 0.7822   limit C_* = 0.9494
+log N =     41.59 (N ~ 10^18.1)  odd primes of N (3,):  model ||AB||/delta_N = 0.8201   limit C_* = 0.9494
+log N =    138.63 (N ~ 10^60.2)  odd primes of N (3,):  model ||AB||/delta_N = 0.8904   limit C_* = 0.9494
+log N =    693.15 (N ~ 10^301.0)  odd primes of N (3,):  model ||AB||/delta_N = 0.9310   limit C_* = 0.9494
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N (3,):  model ||AB||/delta_N = 0.9409   limit C_* = 0.9494
+--- N divisible by 3,5,7,11,13 ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.6706   limit C_* = 0.8987
+log N =     20.79 (N ~ 10^9.0)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.6936   limit C_* = 0.8987
+log N =     41.59 (N ~ 10^18.1)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.7579   limit C_* = 0.8987
+log N =    138.63 (N ~ 10^60.2)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.8383   limit C_* = 0.8987
+log N =    693.15 (N ~ 10^301.0)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.8804   limit C_* = 0.8987
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N (3, 5, 7, 11, 13):  model ||AB||/delta_N = 0.8904   limit C_* = 0.8987
+python3 -c   75.09s user 22.06s system 98% cpu 1:38.36 total

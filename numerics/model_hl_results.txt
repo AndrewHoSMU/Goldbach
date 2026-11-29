@@ -1,0 +1,19 @@
+--- Hardy-Littlewood correlations, leading term only (c=1/2, b=0), powers of two ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.8680   limit C_* = 0.9353
+log N =     20.79 (N ~ 10^9.0)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.7953   limit C_* = 0.9353
+log N =     41.59 (N ~ 10^18.1)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.8259   limit C_* = 0.9353
+log N =    138.63 (N ~ 10^60.2)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.8858   limit C_* = 0.9353
+log N =    693.15 (N ~ 10^301.0)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.9205   limit C_* = 0.9353
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N (), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.9286   limit C_* = 0.9353
+--- with the fitted linear term (c=0.477, b=3.82) ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.6496   limit C_* = 0.9433
+log N =     20.79 (N ~ 10^9.0)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.7051   limit C_* = 0.9433
+log N =     41.59 (N ~ 10^18.1)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.7838   limit C_* = 0.9433
+log N =    138.63 (N ~ 10^60.2)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.8770   limit C_* = 0.9433
+log N =    693.15 (N ~ 10^301.0)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.9248   limit C_* = 0.9433
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N (), hl=(0.477, 3.82):  model ||AB||/delta_N = 0.9353   limit C_* = 0.9433
+--- N divisible by 3, leading term only ---
+log N =     11.09 (N ~ 10^4.8)  odd primes of N (3,), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.7100   limit C_* = 0.8100
+log N =    138.63 (N ~ 10^60.2)  odd primes of N (3,), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.7651   limit C_* = 0.8100
+log N =   2079.44 (N ~ 10^903.1)  odd primes of N (3,), hl=(0.5, 0.0):  model ||AB||/delta_N = 0.8041   limit C_* = 0.8100
+python3 -c   53.77s user 13.22s system 99% cpu 1:07.03 total

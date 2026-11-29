@@ -104,7 +104,8 @@ def run(N, hi=256, r=0.05, M=1001, dxA=1.0, c=1.0, verbose=True):
     nrm = max(-ev[0], ev[-1])
     if verbose:
         print(f"N={N:>9} S={SN:.3f} delta_N={delta:.5f} hi={hi} cells={nA}+{nB} | AB {sAB:.5f} BB [{evBB[0]:+.4f},{evBB[-1]:+.4f}] | eig [{ev[0]:+.5f},{ev[-1]:+.5f}] | ||T_N||/delta_N >= {nrm/delta:.3f}  ({time.time()-t0:.0f}s)", flush=True)
-    return dict(N=N, S=SN, delta=delta, lower=nrm, ratio=nrm/delta, sAB=sAB, ev=ev)
+    return dict(N=N, S=SN, delta=delta, lower=nrm, ratio=nrm/delta, sAB=sAB, ev=ev,
+                Mn=Mn, gram=gram, edges=edges, nA=nA)
 
 if __name__ == "__main__":
     kw = {}; Ns = []
