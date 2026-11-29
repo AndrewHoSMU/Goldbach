@@ -1,0 +1,31 @@
+﻿N=30, weight s=0.045: c_phi=0.03990040611  D(N)=0.000125751473391  G(N)=6.448606688e-5  P=D-G=6.12654065109e-5
+|Phi~(it)| at t = [(0, '0.0798'), (30, '0.0321'), (60, '0.00208'), (90, '2.19e-5'), (120, '3.71e-8'), (130, '2.95e-9')]
+
+chi3   (q=3) : 130 zeros in |t|<130.0 (Riemann-von Mangoldt main term 129.4), 106s
+   zeros |t|< 45: explicit formula = (-0.006096810573 + 5.272780097e-19j)   exact P_chi = (-0.007826674769 + 0.0j)   |diff| = 0.00173
+   zeros |t|< 90: explicit formula = (-0.007823528845 + 4.828153974e-19j)   exact P_chi = (-0.007826674769 + 0.0j)   |diff| = 3.15e-6
+   zeros |t|<130: explicit formula = (-0.007826680707 + 4.955800499e-19j)   exact P_chi = (-0.007826674769 + 0.0j)   |diff| = 5.94e-9
+   diagonal sum_gamma |Phi~(i gamma)|^2 = 0.0566626368   archimedean integral (no prime terms) = 0.0566626368   |diff| = 1.83e-17
+
+chi5   (q=5) : 151 zeros in |t|<130.0 (Riemann-von Mangoldt main term 150.6), 209s
+   zeros |t|< 45: explicit formula = (0.02361893125 - 0.003823737947j)   exact P_chi = (-5.473569933e-7 + 0.007827222126j)   |diff| = 0.0263
+   zeros |t|< 90: explicit formula = (4.094170879e-6 + 0.007810688173j)   exact P_chi = (-5.473569933e-7 + 0.007827222126j)   |diff| = 1.72e-5
+   zeros |t|<130: explicit formula = (-5.460467338e-7 + 0.007827225461j)   exact P_chi = (-5.473569933e-7 + 0.007827222126j)   |diff| = 3.58e-9
+   diagonal sum_gamma |Phi~(i gamma)|^2 = 0.07704478665   archimedean integral (no prime terms) = 0.07704478665   |diff| = 2.22e-17
+
+chi5bar(q=5) : 151 zeros in |t|<130.0 (Riemann-von Mangoldt main term 150.6), 203s
+   zeros |t|< 45: explicit formula = (0.02361893125 + 0.003823737947j)   exact P_chi = (-5.473569933e-7 - 0.007827222126j)   |diff| = 0.0263
+   zeros |t|< 90: explicit formula = (4.094170879e-6 - 0.007810688173j)   exact P_chi = (-5.473569933e-7 - 0.007827222126j)   |diff| = 1.72e-5
+   zeros |t|<130: explicit formula = (-5.460467338e-7 - 0.007827225461j)   exact P_chi = (-5.473569933e-7 - 0.007827222126j)   |diff| = 3.58e-9
+   diagonal sum_gamma |Phi~(i gamma)|^2 = 0.07704478665   archimedean integral (no prime terms) = 0.07704478665   |diff| = 2.22e-17
+
+chi15  (q=15): 196 zeros in |t|<130.0 (Riemann-von Mangoldt main term 196.0), 463s
+   zeros |t|< 45: explicit formula = (0.002883399188 + 3.717627605e-18j)   exact P_chi = (0.007827769483 + 0.0j)   |diff| = 0.00494
+   zeros |t|< 90: explicit formula = (0.007839380454 + 4.323156901e-18j)   exact P_chi = (0.007827769483 + 0.0j)   |diff| = 1.16e-5
+   zeros |t|<130: explicit formula = (0.007827770759 + 4.30692903e-18j)   exact P_chi = (0.007827769483 + 0.0j)   |diff| = 1.28e-9
+   diagonal sum_gamma |Phi~(i gamma)|^2 = 0.1208798631   archimedean integral (no prime terms) = 0.1208798631   |diff| = 3.2e-17
+
+(B) P(N) = 6.12654065109e-5   D(N)-G(N) = 6.12654065109e-5   |diff| = 0.0
+Diag(N) = 0.082908018   Off(N) = -0.080672384   zero-only moment Diag+Off = 0.0022356341   (P(N) itself includes the E_chi corrections)
+Delta(N) = D(N) - Diag(N) = -0.082782267;   G(N) = 6.4486067e-5;   G = Delta - Off - (E-terms) ->  Delta - Off = -0.0021098826
+c_phi*S(30) with S(30)=2*C2*2*(4/3) : 0.14048386  (Hardy-Littlewood main term for comparison)

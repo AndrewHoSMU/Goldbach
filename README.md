@@ -15,6 +15,11 @@ unproved. Its results are in **[HYPOTHESES.md](HYPOTHESES.md)**; the summary bel
 A third round, the same day, tried to prove Goldbach for large even `N` directly. It did not
 succeed; every route tried, and the exact statement each one is missing, is in
 **[ATTEMPTS.md](ATTEMPTS.md)**.
+A fourth session, run in parallel on the same day from the first-round state, is reported in
+**[REPORT.md](REPORT.md)**: the verified Lean statement of GRH coincides with `GRHmod` (interface in
+`Final.lean`), numerics on the scale dependence of `‖T_N‖` and on the part of `T_N` that Goldbach can
+see, and a zero-sum check of the problem written in terms of zeros. **[REMAINING.md](REMAINING.md)**
+is that session's layered account of what is still open.
 
 ---
 
@@ -41,8 +46,8 @@ succeed; every route tried, and the exact statement each one is missing, is in
 5. **A proved GRH does not make Goldbach reachable by this route.** Web sources report a
    Lean-verified proof of GRH for Dirichlet L-functions (Alpöge–Claude, 20 November 2026). Its
    method does not help with Hypothesis S (section 5).
-6. **Lean formalization:** 4,147 lines in 15 files, no `sorry`, standard axioms only. Everything in
-   §§3–7 of the paper that current Mathlib can support is proved.
+6. **Lean formalization:** 4,416 lines in 17 files, no `sorry`, standard axioms only (76 audited
+   declarations). Everything in §§3–7 of the paper that current Mathlib can support is proved.
 7. **GRH and the unformalized analysis are not needed for the implication.** The quadratic form of
    `T_N` is an elementary expression in prime pairs. `PairForm.lean` proves, with no GRH and no
    analytic hypothesis, that **one inequality per `N`** implies Goldbach for all large even `N`
@@ -264,6 +269,12 @@ CM theta functions. Landau's positivity lemma then excludes zeros off the critic
 
 With GRH a theorem, the paper's result reads "Hypothesis S ⟹ Goldbach for large even `N`".
 
+*Update (fourth session, 29 November).* The independent verification pages (A. Sutherland,
+M. Rubinstein) give the verified statement as `LFunction_eq_zero_re : ∀ (N : ℕ) [NeZero N]
+(χ : DirichletCharacter ℂ N) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 →
+s.re = 1 / 2` (Lean v4.33.1, Mathlib v4.33.1, standard axioms), which is exactly `∀ N, GRHmod N`
+here; see `Final.lean` (`GRHDirichletAll`, `GRHmod_of_GRHDirichletAll`) and `REPORT.md` §2.
+
 Sources:
 - <https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/>
 - <https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf>
@@ -311,11 +322,15 @@ All declarations are in `namespace GoldbachConditional`.
 | `PairForm.lean` | 660 | (2.34), (2.37), Thm 7.1 in real variables | The prime-pair form `pairForm` and the norm `hardyNormSq`; `pairForm_goldbachTest`: the form at the Goldbach test function is `c_φ𝔖(N) − G(N)`; `hardyNormSq_goldbachTest_le`; **`goldbach_of_pairForm_le`** and its variants (`…oneSidedBound`, `…windowBound`, `…twoSidedBound_delta`); `pairForm_le_iff_Gcorr_ge`. No GRH, no analytic hypothesis. |
 | `OneSided.lean` | 162 | Thm 6.1, one-sided | `re_inner_le_of_eigenvalues_le`: for a compact self-adjoint operator, eigenvalues `≤ M` give `Re⟨x,Tx⟩ ≤ M‖x‖²`; `goldbach_of_positiveSpectrumBound`. |
 | `StdWeight.lean` | 137 | the weight `φ` | A concrete weight `stdWeight` (Mathlib's smooth bump centred at `1/2`), its properties, `c_φ ≥ 1/6`, and `goldbach_of_pairForm_le_stdWeight`: the final statement with the inequality as its only hypothesis. |
+| `Sharp.lean` (fourth session) | 128 | Thm 1.1 | Hypothesis S with a *constant* `h₀ ≥ 2Q/c_φ + 1` (fixed relative zero-free width) suffices, in the paper's `ZeroFree` language; a weight vanishing on `[1/2, ∞)` gives `G(N) = 0`. |
+| `Final.lean` (fourth session) | 141 | — | The paper-faithful theorems specialised to `stdWeight`; `GRHDirichletAll` (GRH in its verified Lean shape) with `GRHmod_of_GRHDirichletAll`; end-to-end statements `goldbach_of_GRH_positiveSpectrumBound_stdWeight`, `goldbach_of_GRH_S_stdWeight`. |
 
 `Section4Gamma`, `SingularSeries`, `MellinDecay`, `DensitySeries` and `Section7Mass` were written
 by subagents from a precise brief; each was rebuilt and audited for `sorry` and axioms afterwards.
 For `PairForm`, `OneSided` and `StdWeight` I wrote the definitions and statements and subagents
 supplied the proofs; I checked that the statements were unchanged and rebuilt the files.
+`Sharp` and `Final` were added by the fourth session after merging; the whole project was rebuilt
+afterwards (see `REPORT.md` §9).
 
 ### 6.3 The top-level theorems
 
@@ -381,8 +396,10 @@ None of the required theory is in Mathlib `v4.30.0`.
   definitions (`PNker`, `DNker`, `KNker`, `mellinPair`) and `GRHmod` were written from the paper
   and never tested by a proof. A misstatement cannot make the final theorem false, but it could
   make a hypothesis unprovable as written.
-- **GRH is not linked in.** Nothing here imports the Alpöge–Claude development. Someone must show
-  their statement implies `GRHmod`.
+- **GRH is not linked in.** Nothing here imports the Alpöge–Claude development. *(Fourth session:
+  the verified statement `LFunction_eq_zero_re` has exactly the shape of `GRHmod`, so the
+  implication is the one-line `GRHmod_of_GRHDirichletAll` in `Final.lean`; what remains is porting
+  this project to the Mathlib commit of that development, which pins Lean v4.33.1.)*
 - **Only "sufficiently large".** The conclusion has an unspecified threshold `N₂`. The full
   conjecture needs explicit constants and a finite check below the threshold.
 - **Concrete weight.** `StdWeight.lean` constructs one admissible `φ`. The paper-faithful theorems
@@ -446,10 +463,14 @@ Formalization that remains (it does not remove the obstacle), in rough order of 
 2. Formalize Proposition A of `HYPOTHESES.md` (the paper's `T_N` has quadratic form `pairForm`).
    This needs the Beta–Mellin relation (7.8), growth bounds for `ζ` and `L′/L`, and the Hardy space
    of a strip; it would connect the paper's Hypothesis S to `OneSidedBound`.
-3. Link `GRHmod` to the published Lean statement of GRH (needed only for item 2).
+3. Link `GRHmod` to the published Lean statement of GRH (needed only for item 2). *(The
+   statements coincide; the link is a toolchain port, see section 6.5.)*
 
 No further numerical work is proposed: numerical evidence about Hypothesis R at individual `N`
-does not bear on a proof.
+does not bear on a proof. (`REPORT.md` §5 records the fourth session's numerics: `‖T_N‖`
+saturates in the scale range at about `1.2 δ_N`, the compression of `T_N` to scales `≤ N` is only
+`0.04–0.19 δ_N`, and the Rayleigh quotient at the Goldbach vector is at most `0.04 δ_N` up to
+`N = 2^24`.)
 
 ---
 
@@ -459,10 +480,14 @@ does not bear on a proof.
 README.md                  this document
 HYPOTHESES.md              second round: status of every remaining statement
 ATTEMPTS.md                third round: direct attempts at a proof, and what each is missing
+REPORT.md                  fourth session: GRH status, weakenings, the zero form, numerics
+REMAINING.md               fourth session: layered account of what is still open
 lakefile.toml              Lake project (one library per file)
 lean-toolchain             leanprover/lean4:v4.30.0
 lake-manifest.json         pinned dependency revisions (Mathlib v4.30.0)
 李嘉旻_刘建亚.pdf           the Li–Liu preprint
 *.lean                     the formalization (section 6.2)
-numerics/                  Python scripts and results (section 4)
+numerics/                  Python scripts and results (section 4); the fourth session added
+                           hiscan.py, block_sweep.py, goldbach_form.py, zerosum_check.py and
+                           their *_results.txt (REPORT.md sections 4.4, 5 and 9)
 ```

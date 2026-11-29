@@ -1,0 +1,11 @@
+N=8192 hi=2 M=501 S=1.32032 delta=0.343399 lower=0.162732 ratio=0.4739 sAB=0.135209 evmin=-0.131702 evmax=+0.162732 secs=0
+N=8192 hi=4 M=501 S=1.32032 delta=0.343399 lower=0.260008 ratio=0.7572 sAB=0.220012 evmin=-0.200222 evmax=+0.260008 secs=0
+N=8192 hi=8 M=501 S=1.32032 delta=0.343399 lower=0.266535 ratio=0.7762 sAB=0.226197 evmin=-0.215540 evmax=+0.266535 secs=0
+N=8192 hi=16 M=501 S=1.32032 delta=0.343399 lower=0.273027 ratio=0.7951 sAB=0.232114 evmin=-0.230663 evmax=+0.273027 secs=0
+N=8192 hi=32 M=501 S=1.32032 delta=0.343399 lower=0.277467 ratio=0.8080 sAB=0.248080 evmin=-0.265725 evmax=+0.277467 secs=0
+N=8192 hi=64 M=501 S=1.32032 delta=0.343399 lower=0.298663 ratio=0.8697 sAB=0.252500 evmin=-0.271843 evmax=+0.298663 secs=1
+N=8192 hi=128 M=501 S=1.32032 delta=0.343399 lower=0.300169 ratio=0.8741 sAB=0.253780 evmin=-0.273920 evmax=+0.300169 secs=2
+N=8192 hi=256 M=501 S=1.32032 delta=0.343399 lower=0.301814 ratio=0.8789 sAB=0.254875 evmin=-0.277391 evmax=+0.301814 secs=11
+N=8192 hi=512 M=501 S=1.32032 delta=0.343399 lower=0.315535 ratio=0.9189 sAB=0.256638 evmin=-0.308693 evmax=+0.315535 secs=42
+N=8192 hi=1024 M=501 S=1.32032 delta=0.343399 lower=0.327783 ratio=0.9545 sAB=0.263001 evmin=-0.327783 evmax=+0.323570 secs=175
+N=8192 hi=2048 M=501 S=1.32032 delta=0.343399 lower=0.329471 ratio=0.9594 sAB=0.270080 evmin=-0.328203 evmax=+0.329471 secs=778
