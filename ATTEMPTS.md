@@ -13,7 +13,9 @@ to tell the primes apart from the "parity twin" of section 3.
 - Section 1: reductions that are proved.
 - Section 2: route by route, the first statement that is missing and why known tools do not give it.
 - Section 3: two tests that any proposed proof has to pass.
-- Section 4: sources.
+- Section 4: a further attempt, replacing the paper's operator by objects with their own structure
+  (Hecke operators, a Dirichlet series, integer points on varieties). No proof either.
+- Section 5: sources.
 
 How the work was done. Reductions 1.1–1.3 and 1.6–1.8 are mine. Four attempts (bilinear forms and
 sieves; zeros; transfer from function fields; multiplicative functions) were delegated to
@@ -86,11 +88,16 @@ Trivially `|B(R)| ≪ R² log²R`. The Duke–Friedlander–Iwaniec bound for bi
 Kloosterman fractions saves about `R^{1/48}`, which gives `B(R) = o(N)` only for
 `R ≤ N^{1/2+1/190}`.
 
-*A limit for this route* (bilinear agent; rechecked). `Σ_{d,e≤R} ψ(N d̄/e)² ≫ R^{2−o(1)}`, since for
-fixed `e` prime to `N` the fractions `N d̄/e` run over the reduced residues. So for random signs
-`β_e`, and `α_d` the sign of `Σ_e β_e ψ(N d̄/e)`, the bilinear form is `≫ R^{3/2−o(1)}`. No inequality
-valid for arbitrary bounded coefficients can therefore bound `B(R)` better than `R^{3/2−o(1)}`, and
-none reaches `R > N^{2/3+o(1)}`. Getting to `R = N` has to use that the coefficients are `μ`.
+*No power barrier, only a logarithmic one* (corrected after the second attempt of §4.1). For the
+one-sided form `Σ α_d β_e ψ(N d̄/e)` with unrelated bounded coefficients,
+`Σ_{d,e≤R} ψ(N d̄/e)² ≫ R^{2−o(1)}` forces values `≫ R^{3/2−o(1)}`, which would stop at `R = N^{2/3}`.
+An earlier version of this paragraph stated that as a barrier for `B(R)`. It is not one: `B(R)`
+has the same coefficients on both sides, so only the symmetric kernel
+`ψ(N d̄/e) + ψ(N ē/d) = N/(de) − #{dx+ey=N}` matters, and for it the same argument gives only
+`(NR)^{1/2}`, which is no obstacle before `R = N`. What is true: with all coefficients equal to 1
+the symmetric form is in general of order `N log²N` (by Ingham's asymptotic for `Σ d(n)d(N−n)`),
+which is the trivial bound. So no inequality for general coefficients saves anything at `R = N`,
+and the saving needed, a power of `log N`, has to come from `μ`.
 
 ### 1.4 Where the Möbius function has to cancel
 
@@ -98,10 +105,16 @@ Writing `Λ = μ * log` in both variables, `R(N) = Σ_{dx+ey=N} μ(d)μ(e) log x
 Proposition 1 everything with `d ≤ N^{1/2−δ}` or `e ≤ N^{1/2−δ}` is accounted for under GRH. What
 remains is `d, e > N^{1/2−δ}`, hence `x, y < N^{1/2+δ}`:
 
-- the balanced range `d, e ≈ N^{1/2}` is covered by the Kloosterman-fraction bound of §1.3;
-- for `d, e ≥ N^{1/2+δ}` one fixes `(x, y)` and needs
-  `C(x,y) = Σ_{dx+ey=N} μ(d)μ(e) ≪ (N/xy)(log N)^{−A}` with `A > 4`, for all `x, y ≤ N^{1/2−δ}`.
-  The case `x = y = 1` is `Σ_{d+e=N} μ(d)μ(e) = o(N)`.
+- the balanced range, both `d, e ≤ N^{1/2+δ₂}` with `δ₂` small, is covered by the
+  Kloosterman-fraction bound of §1.3;
+- otherwise `max(d, e) > N^{1/2+δ₂}`, and then `xy < N^{1−η}` with `η = δ₂ − δ > 0`. One fixes
+  `(x, y)` and needs `Σ_{dx+ey=N, d∈I} μ(d)μ(e) ≪ (N/xy)(log N)^{−A}` with `A > 4`, for all such
+  `(x, y)` and all intervals `I`. (The pair `x = y = 1`, the plain correlation
+  `Σ_{d+e=N} μ(d)μ(e)`, has weight `log 1 · log 1 = 0` and does not enter; the first instances
+  have `x, y ≥ 2`.)
+
+§4.1 states this precisely as Hypothesis M. (An earlier version of this list left out the case
+of one large and one balanced variable.)
 
 ### 1.5 The statement about zeros
 
@@ -141,7 +154,9 @@ paper). Up to prime powers, `Λ(m) = −μ²(m) Σ_{d|m} μ(d) log d`. Put `m = 
 
 So under GRH and `EH_μ` just beyond `√N`, the Hardy–Littlewood asymptotic for `N` is equivalent to
 `M(N) = o(N)`, and Goldbach needs no bound for `M(N)` at all. Only the residue class `N` and
-squarefree moduli are used. Huang and Li state `EH_μ` with a maximum over all reduced classes.
+squarefree moduli are used. Huang and Li state `EH_μ` with a maximum over all reduced classes,
+and their theorem takes levels `N^θ` for primes and `N^{1−θ}` for `EH_μ`, up to powers of `log N`;
+the version here with level `√N(log N)^B` is my specialisation to GRH.
 
 ### 1.7 Dilation: averages over multiples of `N`, and why they do not localise
 
@@ -152,9 +167,13 @@ Let `c(M) = M^{−1} Σ_{n+m=M} λ(n)λ(m)`. Since `λ` is completely multiplica
 
 Under GRH the averages over multiples of `N` are known:
 
-- with a smooth weight `w`, `Σ_k w(k/K) R(kN)` has its Hardy–Littlewood asymptotic with relative
-  error `O((log KN)⁴/K)`: write the condition `N | n + m` with characters modulo `N`; the principal
-  character gives the main term and each other character contributes `O(KN log⁴(KN))` in total;
+- with a smooth weight `w` and `K ≤ N`, `Σ_k w(k/K) R(kN)` has its Hardy–Littlewood asymptotic
+  with relative error `O((log N)²/K)`: write the condition `N | n + m` with characters modulo `N`;
+  the principal character gives the main term, and the other characters contribute `O(KN log²N)`
+  in total, because for a smooth weight only zeros of bounded height matter. (Two independent
+  derivations, mine and the checker's of §4. With a sharp cutoff Ikeda–Suriajaya have `log³`. For
+  `K > N` there is a further term of size `(KN)^{3/2}/φ(N)` from the zeros of `ζ`; an earlier
+  version of this item omitted the range of `K`.)
 - the average of `c(pN)` over primes `p ≈ P` is `≪ (log P)^{−A}` once `P ≥ N^η` (Chowla agent;
   rechecked: on the major arcs of `Σ_p e(pNα)`, which sit at fractions with denominator `qN`, GRH
   bounds the variance of `λ` in progressions modulo `qN`; the minor arcs use Vinogradov's bound and
@@ -263,12 +282,15 @@ even `N`, `M ∈ [N^σ, N^{1/2}]` and divisor-bounded `α, β`,
   well-factorable weights; Maynard; Pascadi) is Type I information. It improves upper bounds for
   `R(N)` (Lichtman: `3.39` times the expected value) and cannot give a lower bound.
 
-**D. Kloosterman fractions.** Proposition 3 and the limit stated after it. Characters and GRH give
+**D. Kloosterman fractions.** Proposition 3 and the remark after it. Characters and GRH give
 `Σ_{d≤D} μ(d) log(R/d) e(a d̄/e) ≪ (eD)^{1/2+ε}`, trivial once `e ≥ D` because the Gauss sums cost
-`√e`; reciprocity only exchanges `d` and `e`. Bounds for general coefficients stop near
-`N^{1/2+1/190}` (Duke–Friedlander–Iwaniec; a 2026 preprint claims `N^{12/23}`), the Bettin–Chandee
-bound needs a numerator much smaller than `N`, and none can pass `N^{2/3}`. Kuznetsov-type methods
-need one smooth variable, and both variables carry `μ`.
+`√e`; reciprocity only exchanges `d` and `e`. Bounds for general coefficients cover `d, e` within
+a small power of `N^{1/2}`: about `N^{1/2+1/190}` from Duke–Friedlander–Iwaniec (a 2026 preprint
+claims `N^{12/23}`), and a neighbourhood of radius about `1/66` in the exponents from
+Bettin–Chandee (§4.1). Outside it most pairs `(d, e)` carry at most one solution and bounds for
+general coefficients give nothing. Kuznetsov-type methods need one smooth variable, and both
+variables carry `μ`. (An earlier version said the Bettin–Chandee bound does not apply here and
+that `N^{2/3}` is a barrier; both statements were wrong, see §1.3.)
 
 **E. Möbius–prime correlation** (Chowla agent, and §1.6). The cleanest sufficient statement found:
 `EH_μ(√N(log N)^B)` for the single `N`, where a right-hand side `N/(log N)^{2+ε}` would be enough.
@@ -355,7 +377,239 @@ same for arguments that treat one factor as an arbitrary bounded function.
 
 ---
 
-## 4. Sources
+## 4. Replacing `T_N` by an object with its own structure
+
+A further attempt, 29 November 2026. The paper's operator `T_N` is defined from the prime pairs it
+is meant to control (README §1, item 2). The question here: can it be replaced by an object with
+independent structure, so that a hypothesis on that object, together with GRH, gives Goldbach, and
+can the hypothesis then be proved?
+
+**Outcome: no proof.** There are hypotheses of this kind that do imply Goldbach under GRH:
+Hypothesis M below (§4.1), and a ratios conjecture for Dirichlet L-functions (§4.4, from a 2026
+preprint). Neither could be proved. In both, the part that the structure proves is the part that
+contains no information about primes, and what is left is a correlation at the single `N` again.
+The other two candidates (§4.2, §4.3) give exact identities but no usable hypothesis.
+
+**Status of checking.** §4.1–§4.3 are my derivations. An independent checker went through them
+and the literature; its corrections are incorporated and marked "(checker)". It found my first
+version of Hypothesis M false. A second independent attempt tried to derive Goldbach from
+hypotheses on the Hecke side; it found no proof, and its findings and corrections are marked
+"(second attempt)". Preprints from 2026 are unverified.
+
+### 4.1 Matrices of determinant `N` and the Hecke operator
+
+**Proposition 6 (exact).** `R(N) = Σ_{ac+bd=N} μ(a) μ(b) log c · log d`, summed over positive
+integers. Equivalently `R(N) = Σ_{x,y≥1} log x · log y · C_N(x,y)` with
+`C_N(x,y) = Σ_{dx+ey=N} μ(d) μ(e)`.
+
+*Proof.* `Λ = μ * log` in both variables. ∎
+
+The quadruples `(a, b, c, d)` are the integer matrices `[[a, −b], [d, c]]` of determinant `N`, the
+set on which the Hecke operator `T(N)` of the modular group is built. With `μ` replaced by 1 and
+the logarithms dropped, the sum is `Σ_{n+m=N} d(n)d(m)`, the additive divisor problem.
+
+*The divisor analogue is a theorem.* Motohashi (1994, Theorem 4) gives, for a smooth weight `W`
+supported in `(0, 1)`: `Σ_{n<N} d(n)d(N−n)W(n/N)` equals a main term plus
+`N^{1/2} Σ_j α_j t_j(N) H_j(1/2)² Δ(κ_j; W)` plus holomorphic and Eisenstein terms, where `t_j(N)`
+are the Hecke eigenvalues of the Maass forms and nothing else on the spectral side depends on `N`.
+His Theorem 6: the unweighted error is `≪ N^{1/2+α+ε}` whenever `|t_j(n)| ≤ n^α`. So the analogue
+of Hypothesis R is the Ramanujan–Petersson conjecture (`α = 0`, error `N^{1/2+ε}`), and a weaker
+bound is a theorem: `α = 7/64` (Kim–Sarnak), error `N^{39/64+ε}`. (Statement read by the checker
+from the published paper; the exponent with `7/64` is its substitution.)
+
+**Proposition 7 (GRH).** Let `0 < δ ≤ 1/6` and `D = N^{1/2−δ}`. Then
+`R(N) = 𝔖(N)N + 𝒞_D(N) + O(N^{1−δ+ε})`, where
+`𝒞_D(N) = Σ_{x,y<N^{1/2+δ}} log x · log y · C_{N,D}(x,y)` and
+`C_{N,D}(x,y) = Σ_{dx+ey=N; d,e>D} μ(d) μ(e)`.
+
+*Proof.* Proposition 1, with `Σ Λ♯(n)Λ♯(N−n)` written out: `Λ♯(n) = Σ_{d|n, d>D} μ(d) log(n/d)`. ∎
+
+What is known about `𝒞_D(N)` under GRH: `−(1+o(1))𝔖(N)N ≤ 𝒞_D(N) ≤ (3+o(1))𝔖(N)N`, from
+`R(N) ≥ 0` and the sieve bound `R(N) ≤ (4+o(1))𝔖(N)N` (Lichtman's bound gives 2.39 in place of
+3). Goldbach says the lower bound is not
+attained: `𝒞_D(N) ≥ −(1−ε)𝔖(N)N`. Hardy–Littlewood says `𝒞_D(N) = o(N)`. The term-by-term bound is
+`N log⁴N`.
+
+*Splitting the remainder.* Fix `0 < δ < δ₂` with `δ₂` below a small absolute constant, and put
+`D₂ = N^{1/2+δ₂}`, `η = δ₂ − δ`.
+
+- Balanced part, both `d, e ≤ D₂`: it is `O(N^{1−c})` by bounds for bilinear forms with
+  Kloosterman fractions (§1.3). The reduction is routine (Euler–Maclaurin on each line; the
+  logarithmic weights vanish at both ends) and is not written out. By my count `δ₂ < 1/300`
+  suffices with the Duke–Friedlander–Iwaniec bound. The second attempt splits at `de ≤ N^{1+η}`
+  instead and uses Bettin–Chandee; by its count that covers a neighbourhood of `(1/2, 1/2)` of
+  radius about `1/66` in the exponents.
+- Long lines, `max(d, e) > D₂`: then `xy < N^{1−η}`, so the line `dx + ey = N` carries at least
+  `N^η` points.
+
+**Hypothesis M (Möbius on the long lines of the determinant variety).** For some `A > 4`, all
+positive integers `x, y` with `xy ≤ N^{1−η}`, and every interval `I`:
+`| Σ_{dx+ey=N, d∈I} μ(d) μ(e) | ≤ (N/(xy)) · (log N)^{−A}`.
+
+**GRH + M ⟹ `R(N) = 𝔖(N)N + o(N)`.** By Proposition 7 and the splitting: the long-line part is
+a sum over `(x, y)` of at most two interval sums each, so it is at most
+`2N(log N)^{−A} (Σ_{x≤N} (log x)/x)² ≪ N(log N)^{4−A}`.
+
+A first version of M bounded `Σ_{x~X, y~Y} |C_{N,D}(x,y)|` for all `X, Y ≤ N^{1/2+δ}`. That is
+false: for `X = Y ≈ N^{1/2+δ}` a line has at most one point, and the sum of absolute values is
+`≫ N/(log log N)³` (checker). Absolute values are tenable only on long lines, which is why the
+balanced part has to be split off.
+
+*What the structure proves.*
+
+- With `μ` replaced by 1, everything (Motohashi's formula above).
+- With `μ`, the parts in which a smooth entry is longer than the entry it is summed against:
+  `min(a, b) ≤ N^{1/2−δ}`, which is Proposition 7, and the balanced part.
+- With general coefficients in place of `μ`, nothing outside the balanced part: there most pairs
+  `(d, e)` carry at most one solution, the kernel is a sparse 0/1 matrix, and no bound for general
+  coefficients saves anything (§1.3).
+
+*Hypotheses on the Hecke side.* The second attempt tried to derive M, or Goldbach, from GRH
+together with Ramanujan–Petersson, Selberg's eigenvalue conjecture and GRH for the L-functions of
+Maass forms. It found no proof, and no hypothesis of that kind that replaces the Möbius
+correlation. Its findings (arguments about the methods tried, not a proof that no such hypothesis
+exists):
+
+- GRH for Maass L-functions bounds `Σ μ(m) t_j(m)`. To use it, `μ` has to sit as a frequency in
+  Kloosterman sums `S(m, n; c)` with a smooth modulus `c`. In `dx + ey = N` both Möbius variables
+  are a modulus or an inverted numerator. Forcing `μ` into frequency position with a
+  Petersson–Kuznetsov delta symbol needs at least `N/x` forms, and the bound that results for one
+  line is the trivial bound times `√y`: it is Cauchy–Schwarz.
+- No formula of Motohashi's shape was found. His `t_j(N) H_j(1/2)²` comes from unfolding two
+  Eisenstein series; with `μ` or `Λ` the same step returns `Σ_k ρ_j(k)` times the correlation at
+  shift `k`, the unknown itself.
+- A model sequence shows the limit of such information. Let `μ̃ = μ` on `[1, N/2)` and
+  `μ̃(m) = μ²(m)μ(N−m)` on `(N/2, N)`. Under GRH it has small sums against characters, yet
+  `Σ_{d+e=N} μ̃(d)μ̃(e) ≍ N`. Hypotheses that bound linear statistics of `μ` cannot separate `μ`
+  from `μ̃`. (Its claim for sums against a fixed Maass form was not checked, and I have not
+  checked the character sums for all conductors.)
+- Level of distribution beyond `1/2` for the class `N`, which is where Selberg's conjecture does
+  enter Goldbach (through Lichtman's theorem), would lower the level needed in `EH_μ` (§1.6) but
+  not remove it. Even level `1 − ε` leaves `Σ_{x<N^ε} log x · Σ_k μ(k)Λ(N − kx)`, trivially of size
+  `ε²N log²N`. Whether Möbius-weighted moduli can be taken beyond `N^{1/2}` at all was not settled.
+
+My own reason for expecting none: `μ(a)μ(b)` is not invariant under `SL₂(ℤ)`, so `R(N)` is not a
+matrix coefficient of `T(N)`, and on the long lines the smooth entries `c, d` are shorter than
+`a, b`.
+
+*Attempt to prove M.* Not proved for any `(x, y)`. The pair `x = y = 1` has weight
+`log 1 · log 1 = 0` and does not enter. For bounded `x, y ≥ 2` the statement needed is
+`Σ_{dx+ey=N} μ(d)μ(e) = o(N)`, a binary correlation at the single `N`; the factor `(log N)^{−A}` is
+needed only for the sum over all `(x, y)`. The dilation and entropy methods fail for such sums
+(§1.7), and the known results for a single `N` are far weaker (§2, route E). In its smallest form
+the missing statement is `Σ_{x≤X₀} log x · Σ_{k<N/x} μ(k)Λ(N − kx) ≥ −(1−ε)𝔖(N)N` (second
+attempt): the cofactors `x` that are small compared with any power of `N` are where no averaging
+is available.
+
+*Related results* (checker's search). Nothing was found linking binary Goldbach to Hecke
+operators or a relative trace formula. Nearest: Motohashi's formula as a relative trace formula
+(Wu; no primes); matrices of fixed determinant with prime entries for size `n ≥ 3` (Nevo–Sarnak;
+`n = 2` is a binary problem and open); `N = p + x² + y²` by spectral methods uniform in the shift
+(Assing–Blomer–Li). Level of distribution beyond `1/2` for the class `N` (Lichtman, `153/256` for
+triply well-factorable weights; Maynard, moduli with prescribed factorization) is Type I
+information.
+
+### 4.2 The Dirichlet series over the multiples of `N`
+
+Let `E(M) = R(M) − 𝔖(M)M`, `Z_N(s) = Σ_{k≥1} R(kN) k^{−s}` and `E_N(s) = Σ_{k≥1} E(kN) k^{−s}`.
+
+**Proposition 8 (exact).** Let `w` be smooth with support in `(1/2, 3/2)` and `w(1) = 1`, and let
+`w̃` be its Mellin transform. For `c > 2`, `E(N) = (1/2πi) ∫_{Re s = c} E_N(s) w̃(s) ds`. Hence if
+`|E_N(c+it)| ≤ M(1+|t|)^A` on one line `Re s = c > 2`, then `|E(N)| ≤ M·C(w, A, c)`, and `N` is a
+sum of two primes as soon as `M·C(w, A, c) ≤ 𝔖(N)N − C′√N log²N` (the last term allows for prime
+powers).
+
+*Proof.* Mellin inversion term by term, which is allowed where the series converges absolutely;
+only `k = 1` lies in the support of `w`. ∎
+
+So a bound on one vertical line suffices. I see no way to prove it from what is known about `Z_N`:
+
+- The hypothesis is the conclusion in other notation. The mean square of `E_N(c+it)` over `t` is
+  `Σ_k |E(kN)|² k^{−2c} ≥ |E(N)|²`; and by the sieve bound
+  `sup_t |E_N(c+it)| = |E(N)| + O(𝔖(N)N·2^{−c})`, so for large `c` the two are equivalent
+  (checker).
+- The sieve gives `|E(kN)| ≤ (3+o(1))𝔖(kN)kN`, hence a bound of the right order `𝔖(N)N` on the
+  line with a constant that is too large. What is missing is a constant.
+- No structure of `Z_N` is known that would give one. `R(kN)` is not multiplicative in `k`, so
+  there is no Euler product, and no functional equation is known. Under GRH, `Z_N` is meromorphic
+  in `Re s > 1` with poles only at `s = 2` and at `s = 1 + ρ` for the zeros `ρ` of `ζ` (checker's
+  derivation, agreeing with Ikeda–Suriajaya, Cor. 1.4). For the full series `Σ R(n) n^{−s}` the
+  line `Re s = 1` is a natural boundary under RH and a further hypothesis on the zeros
+  (Egami–Matsumoto; Bhowmik–Schlage-Puchta, Theorem 2). For series over a progression only the
+  continuation to `Re s > 1` was found.
+- GRH controls `E_N` only through averages: for smooth `w` and `K ≤ N`,
+  `Σ_k w(k/K) E(kN) ≪ KN log²N` (§1.7). This says nothing about the first coefficient.
+
+### 4.3 Integer points on `x₁⋯x_j + y₁⋯y_k = N`
+
+**Proposition 9 (exact; Linnik's identity).** Let `V_{j,k}(N)` be the number of
+`(x, y) ∈ ℤ_{≥2}^j × ℤ_{≥2}^k` with `x₁⋯x_j + y₁⋯y_k = N`. Then
+`Σ_{p^a + q^b = N} 1/(ab) = Σ_{j,k≥1} ((−1)^{j+k}/(jk)) · V_{j,k}(N)`,
+and `Σ_{a+b=N} μ(a)μ(b) = Σ_{j,k≥0} (−1)^{j+k} V_{j,k}(N)` (an empty product is 1).
+
+*Proof.* As formal Dirichlet series `log ζ = Σ_{k≥1} (−1)^{k−1}(ζ−1)^k/k` and
+`1/ζ = Σ_{k≥0} (−1)^k(ζ−1)^k`; the coefficient of `n^{−s}` in `(ζ−1)^k` is the number of ordered
+factorizations of `n` into `k` factors, each at least 2. ∎
+
+The right side contains no primes and no Möbius function: it counts integer points on a family
+of affine varieties. Up to elementary terms `V_{2,2}(N)` is the divisor sum of §4.1:
+`V_{2,2}(N) = Σ_{n<N} d(n)d(N−n) − 4Σ_{n<N} d(n) + 4(N−1) + 2d(N−1) − 4` (checker). So the sum
+governed by `T(N)` is one term of an exact expansion of the Goldbach count.
+
+What is known for fixed `(j, k)`, in the form `n + m = N`: `(2,2)`, Motohashi; `(3,2)`,
+Topacogullari, error `N^{11/12+ε}`; `(k,2)` with `k ≥ 4`, the dispersion method (Linnik,
+Bredikhin; cited second-hand); nothing when both `j, k ≥ 3`, where no asymptotic formula is
+proved even to leading order (Ng–Thom, for the shifted form).
+
+It is not a route to a proof.
+
+- In this raw form the terms are far larger than their alternating sum. The terms with `k = 1`
+  alone add up to `Σ_{n≤N−2} H(n) ≫ N^{ρ₀}`, where `H(n)` is the number of ordered factorizations
+  of `n` and `ζ(ρ₀) = 2`, `ρ₀ = 1.7286…` (Kalmár). The alternating sum is about `N/log²N`. So each
+  count would be needed to a relative precision of `N^{−0.73}` or better, uniformly for `j, k` up
+  to `log₂N`. (On average over `N` the total is about `N^{2ρ₀−1}`; for an individual `N` its size
+  is not established.)
+- The size problem goes away if small prime factors are sifted out first: on integers with no
+  prime factor below `N^{1/K}` the identity has at most `K` terms. But the variables are then
+  restricted to such integers, and the terms are the Type II sums of route C and the parity sums
+  of §1.8 again (checker).
+
+### 4.4 A ratios conjecture for Dirichlet L-functions
+
+Gou, Wang and Xu ("Landau's problems through ratios of L-functions", arXiv:2611.18825, November
+2026; unrefereed, and only its statements were read here) state: assume GRH for Dirichlet
+L-functions and a ratios hypothesis `RC_D(ω)`; then for every even `N`,
+`R(N) = 𝔖(N)N + O(N^{1−ω+ε})`. The hypothesis is an asymptotic formula, with error
+`O(q^{1−ω+ε})`, for `Σ_χ L(a,χ)L(b,χ̄)/(L(s,χ)L(t,χ̄))` over the primitive characters modulo `q`,
+uniform in all conductors `q`, with `Re a = Re b = 1/2`, `Re s = Re t = 1/2 + η` and imaginary
+parts up to `100·log 2q`.
+
+This is the most direct positive answer to the question: a hypothesis about L-functions, which
+have Euler products and functional equations, of a standard kind (the ratios conjectures of
+Conrey, Farmer and Zirnbauer).
+
+*Attempt to prove it.* I could not. The proved formulas of this type for the family need the
+Dirichlet polynomial standing for `1/L` to be short: length about `q^{1/2}`, and `q^{51/101}` for
+prime `q` (Bui–Pratt–Robles–Zaharescu; §2, route F). The hypothesis needs it far longer. The terms
+that then appear are sums over `n m − n′ m′ = kq` with `μ` on `m, m′`: integer matrices of
+determinant `kq` with Möbius weights on two entries, the sums of §4.1. The zeros attempt (§2,
+route F) checked by hand that the "swap" terms of the ratios recipe reproduce the
+Hardy–Littlewood singular series factor by factor. So in the range needed the ratios hypothesis
+contains the Hardy–Littlewood formula for `N`; it does not give an independent way to it.
+
+### 4.5 The function-field model
+
+Over `F_q[T]` the Goldbach analogue is a theorem for large `q` (§2, route J). I did not find a
+statement over the integers modelled on its mechanism beyond the hypotheses above. My earlier
+description of that mechanism as "the L-function of a sheaf" was from memory and is not checked.
+
+A related 2026 note (Zeng, Zenodo) replaces the norm bound of Hypothesis S by a bound on how much
+of the paper's vector `v_N` lies in the top eigenspaces of `T_N`. It is conditional on the same
+operator and was not examined further.
+
+---
+
+## 5. Sources
 
 Papers and preprints from before 2026 (as cited by the searches; not re-read here):
 
@@ -374,7 +628,27 @@ Papers and preprints from before 2026 (as cited by the searches; not re-read her
 - Polymath8b: https://arxiv.org/abs/1407.4897; Goldbach under Siegel zeros:
   https://arxiv.org/abs/2112.11412
 
+Added for section 4 (as cited by the checker; Motohashi's paper was read from the scan, the others
+from their arXiv pages):
+
+- Motohashi, "The binary additive divisor problem" (1994):
+  https://www.numdam.org/item/ASENS_1994_4_27_5_529_0/
+- Topacogullari: https://arxiv.org/abs/1506.02608; Ng, Thom: https://arxiv.org/abs/1609.01411; Lau:
+  https://arxiv.org/abs/2509.07556 (additive divisor sums)
+- Bhowmik, Schlage-Puchta: https://arxiv.org/abs/1002.4806; Bhowmik, Halupczok, Matsumoto, Suzuki:
+  https://arxiv.org/abs/1704.06103; Suzuki: https://arxiv.org/abs/1504.01967 (Goldbach generating
+  functions)
+- Fouvry, Radziwiłł: https://arxiv.org/abs/1811.08672; Drappeau: https://arxiv.org/abs/1504.05549
+  (level of distribution, dispersion method)
+- Assing, Blomer, Li: https://arxiv.org/abs/2005.13915; Nevo, Sarnak:
+  https://arxiv.org/abs/0902.0692; Wu: https://arxiv.org/abs/2001.09733
+
 Preprints and claims from 2026, unrefereed and not verified here:
+
+- Gou, Wang, Xu, "Landau's problems through ratios of L-functions":
+  https://arxiv.org/abs/2611.18825
+- Zeng, "Conditional approaches to the binary Goldbach conjecture" (Zenodo):
+  https://doi.org/10.5281/zenodo.24413657
 
 - Lü, Wang, Wu: https://arxiv.org/abs/2610.20242 (`Σ_{p≤x} μ(p+2) = o(π(x))`)
 - OpenAI, "Ordinary two-point correlations of multiplicative functions", 24 September 2026:

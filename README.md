@@ -58,6 +58,12 @@ succeed; every route tried, and the exact statement each one is missing, is in
    majorants, parity balance on rough numbers, transfer from function fields, and the paper's
    operator). Each stops at an unaveraged correlation at `n` and `N − n` for a single `N`. The
    sharpest sufficient statements found are in `ATTEMPTS.md` §2; none of them is proved.
+10. **Replacing `T_N` by a structured object did not help either.** Four candidates were examined
+    (the Hecke operator on matrices of determinant `N`, a Dirichlet series over the multiples of
+    `N`, integer points on `x₁⋯x_j + y₁⋯y_k = N`, and a ratios conjecture for Dirichlet
+    L-functions from a 2026 preprint). Two give hypotheses that imply Goldbach under GRH; neither
+    hypothesis could be proved, and in both the unproved part is a Möbius correlation at the
+    single `N`. Two independent checks corrected several of my statements (`ATTEMPTS.md` §4).
 
 ---
 
@@ -419,9 +425,13 @@ to be proved; under GRH the cleanest are
 - a level of distribution just beyond `√N` for `Λ(n)μ(N−n)` in the residue class `N`
   (`ATTEMPTS.md` §1.6), or
 - Type II estimates for the sequence `N − mn` with `N^{2/5} ≤ m ≤ N^{1/2}` (§2, route C), or
-- a bounded parity imbalance among the values `N − p` with no prime factor below `N^{0.18}` (§1.8).
+- a bounded parity imbalance among the values `N − p` with no prime factor below `N^{0.18}` (§1.8),
+  or
+- cancellation of `μ ⊗ μ` along the long lines `dx + ey = N` (Hypothesis M, §4.1), or
+- a ratios conjecture for Dirichlet L-functions, uniform in the conductor with a power saving
+  (§4.4; from a 2026 preprint, unverified).
 
-All three are open, and none is known for a single `N` in any range.
+All of these are open, and none is known for a single `N` in any range.
 
 Formalization that remains (it does not remove the obstacle), in rough order of tractability:
 
