@@ -1,0 +1,48 @@
+name = "goldbach"
+defaultTargets = ["GoldbachConditional", "Section3", "Section4Gamma", "SingularSeries", "Section7Diagonal", "Section7Character", "MellinDecay", "DensitySeries", "BetaKernels", "Section7Samples", "Section7Mass", "Sections3to7"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "GoldbachConditional"
+
+[[lean_lib]]
+name = "Section3"
+
+[[lean_lib]]
+name = "Section4Gamma"
+
+[[lean_lib]]
+name = "SingularSeries"
+
+[[lean_lib]]
+name = "Section7Diagonal"
+
+[[lean_lib]]
+name = "Section7Character"
+
+[[lean_lib]]
+name = "MellinDecay"
+
+[[lean_lib]]
+name = "DensitySeries"
+
+[[lean_lib]]
+name = "BetaKernels"
+
+[[lean_lib]]
+name = "Section7Samples"
+
+[[lean_lib]]
+name = "Section7Mass"
+
+[[lean_lib]]
+name = "Sections3to7"

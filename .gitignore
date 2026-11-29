@@ -1,0 +1,12 @@
+# Lake build output and downloaded dependencies (Mathlib is several GB)
+/.lake/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# The Li–Liu preprint is a third party's paper; it is deliberately not published here.
+*.pdf
